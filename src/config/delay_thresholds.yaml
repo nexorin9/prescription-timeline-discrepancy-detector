@@ -1,0 +1,35 @@
+# 处方流转各节点间延迟阈值配置（单位：分钟）
+#
+# 节点顺序：CPOE → 药房审方 → PIVAS接收 → PIVAS完成 → 护理执行 → 计费开账
+
+thresholds:
+  # CPOE开立 → 药房接收审方
+  - node_a: CPOE
+    node_b: PHARMACY
+    max_delay_minutes: 30
+
+  # 药房审方 → PIVAS接收
+  - node_a: PHARMACY
+    node_b: PIVAS_RECEIVE
+    max_delay_minutes: 15
+
+  # PIVAS接收 → PIVAS配置完成
+  - node_a: PIVAS_RECEIVE
+    node_b: PIVAS_COMPLETE
+    max_delay_minutes: 60
+
+  # PIVAS完成 → 护理执行
+  - node_a: PIVAS_COMPLETE
+    node_b: NURSING
+    max_delay_minutes: 120
+
+  # 护理执行 → 计费开账
+  - node_a: NURSING
+    node_b: BILLING
+    max_delay_minutes: 30
+
+# 严重程度倍数阈值
+severity_multipliers:
+  critical_threshold: 3.0   # 超阈值3倍及以上 → CRITICAL
+  warning_threshold: 1.0     # 超阈值1-3倍 → WARNING
+  # 1倍以下 → INFO
